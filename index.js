@@ -53,3 +53,11 @@ app.put('/buku/:id', async(req, res) => {
         res.status(500).send({ message: 'Terjadi kesalahan pada server', error });
     }
 });
+
+app.delete('/buku/:id', async(req, res) => {
+            const id = req.params.id;
+            try {
+                const buku = await db.buku.findByPk(id);
+                if (!buku) {
+                    return res.status(404).send({ message: 'Buku tidak ditemukan' });
+                }

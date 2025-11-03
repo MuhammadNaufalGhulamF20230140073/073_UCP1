@@ -25,3 +25,12 @@ app.post('/buku', async(req, res) => {
         res.send(err);
     }
 });
+
+app.get('/buku', async(req, res) => {
+    try {
+        const buku = await db.buku.findAll();
+        res.send(buku);
+    } catch (error) {
+        res.send(Err);
+    }
+});

@@ -15,3 +15,13 @@ db.sequelize.sync()
     .catch((err) => {
         console.error('Database sync error:', err);
     })
+
+app.post('/buku', async(req, res) => {
+    const data = req.body;
+    try {
+        const buku = await db.buku.create(data);
+        res.status(201).json(buku);
+    } catch (error) {
+        res.send(err);
+    }
+});

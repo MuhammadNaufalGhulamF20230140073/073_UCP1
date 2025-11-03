@@ -34,3 +34,22 @@ app.get('/buku', async(req, res) => {
         res.send(Err);
     }
 });
+
+app.put('/buku/:id', async(req, res) => {
+    const id = req.params.id;
+    const data = req.body;
+
+    try {
+        const buku = await db.buku.findByPk(id);
+
+        if (!buku) {
+            return res.status(404).send({ message: 'Buku tidak ditemukan' });
+        }
+
+        await buku.update(data);
+        res.send({ message: 'Buku berhasil diupdate', buku });
+
+    } catch (error) {
+        res.status(500).send({ message: 'Terjadi kesalahan pada server', error });
+    }
+});
